@@ -29,6 +29,8 @@ export default function Contact() {
               <span>
                 <strong>Phone / WhatsApp</strong>
                 <span>{company.phone}</span>
+                <br />
+                <span>{company.whatsapp}</span>
               </span>
             </div>
             <div className="contact__point">

@@ -8,11 +8,11 @@ export const company = {
   name: "Mbolo Technologies",
   legalName: "Mbolo Technologies SARL",
   tagline: "Software built in Cameroon, for Africa.",
-  email: "support@mbolotechnologies.com", // PLACEHOLDER
+  email: "admin@mbolotechnologies.com",
   phone: "+237 6 78 80 52 48", // PLACEHOLDER
-  whatsapp: "+44 7 5199 99 500", // PLACEHOLDER
-  city: "Douala, Cameroon", // PLACEHOLDER
-  address: "Bonamoussadi, Douala — Littoral, Cameroon", // PLACEHOLDER
+  whatsapp: "+44 7519 999500",
+  city: "Bamenda, Cameroon",
+  address: "Mbolo Technologies, Ghana Street, Bamenda, NorthWest Region",
   // Registered office of the SARL, as named in the legal pages.
   registeredAddress: "Bamenda, Mezam, NorthWest Region",
   hours: "Mon – Fri, 8:00 – 18:00 (WAT)",
@@ -22,8 +22,8 @@ export const company = {
 // Deliberately separate from `company` above, whose phone and address describe
 // the Cameroon operation shown on the marketing pages.
 export const privacyContact = {
-  email: "support@mbolotechnologies.com",
-  phone: "+44 751 9999500",
+  email: "admin@mbolotechnologies.com",
+  phone: "+44 7519 999500",
   post: "48 Leasowe Drive, Perton, Wolverhampton, WV6 7TU",
 };
 

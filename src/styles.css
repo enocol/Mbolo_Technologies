@@ -3,44 +3,48 @@
    ========================================================= */
 
 :root {
-  /* Brand — #ff5a1f, the Mbolo Eats orange, carried across the whole site.
-     600 is that colour exactly and does the filling. 700 is the deeper shade
-     used wherever the brand colour has to be read as text: #ff5a1f is only
-     3.1:1 on white, which fails AA at body size, so one token cannot do both
-     jobs the way the previous blue could. */
-  --brand-900: #140d09;
-  --brand-800: #241610;
-  --brand-700: #c03a06;
-  --brand-600: #ff5a1f;
-  --brand-500: #ff7a49;
-  --brand-100: #fff0ea;
+  /* Brand — #d63a0e, the Global Tech Zone orange-red, carried across the whole
+     site. 600 is that colour exactly and does the filling. 700 is a deeper
+     shade used wherever the brand colour has to be read as text: #d63a0e is
+     4.7:1 on white (passes AA at body size), and the deeper tone gives it
+     comfortable headroom for small labels and links. */
+  --brand-700: #b8310b;
+  --brand-600: #d63a0e;
+  --brand-500: #e85a30;
+  --brand-100: #fdeee9;
 
-  /* Accent — a warm light orange, for lifting off the dark brand surfaces. */
-  --accent-500: #ffa04d;
-  --accent-400: #ffbb7a;
-  --accent-100: #fff1e6;
+  /* Dark surfaces — a deep, cool navy (#141a2e), used behind the hero, the
+     contact band and the footer. Kept in the brand group so one pair of tokens
+     re-themes every dark panel at once. */
+  --brand-900: #0e1324;
+  --brand-800: #141a2e;
 
-  /* Neutrals — warm greys to sit under the orange */
-  --ink-900: #1a1310;
-  --ink-700: #3d332e;
-  --ink-500: #6e625c;
-  --ink-300: #a89d97;
-  --line: #ece5e1;
+  /* Accent — a warm light orange, for lifting off the dark navy surfaces. */
+  --accent-500: #f2884d;
+  --accent-400: #ffa875;
+  --accent-100: #fdeada;
+
+  /* Neutrals — cool slate greys, matching the reference's #3e4459 body ink. */
+  --ink-900: #141a2e;
+  --ink-700: #3e4459;
+  --ink-500: #6b7389;
+  --ink-300: #a1a7ba;
+  --line: #e6e9f1;
   --surface: #ffffff;
-  --surface-2: #fdf8f5;
+  --surface-2: #f5f7fb;
 
-  /* Type */
-  --font-display: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  /* Type — Fira Sans for display and Barlow for body, as the reference uses. */
+  --font-display: "Fira Sans", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Barlow", "Segoe UI", system-ui, sans-serif;
 
   /* Layout */
   --container: 1180px;
   --radius-sm: 10px;
   --radius: 16px;
   --radius-lg: 24px;
-  --shadow-sm: 0 1px 2px rgba(38, 22, 16, 0.06), 0 4px 12px rgba(38, 22, 16, 0.04);
-  --shadow-md: 0 12px 32px rgba(38, 22, 16, 0.1);
-  --shadow-lg: 0 24px 60px rgba(20, 13, 9, 0.22);
+  --shadow-sm: 0 1px 2px rgba(16, 20, 38, 0.06), 0 4px 12px rgba(16, 20, 38, 0.05);
+  --shadow-md: 0 12px 32px rgba(16, 20, 38, 0.1);
+  --shadow-lg: 0 24px 60px rgba(10, 14, 30, 0.25);
 
   --header-h: 76px;
 }
@@ -171,7 +175,7 @@ ul {
   font-size: 0.95rem;
   font-weight: 600;
   padding: 13px 24px;
-  border-radius: 999px;
+  border-radius: 10px;
   border: 1px solid transparent;
   cursor: pointer;
   transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease,
@@ -188,14 +192,13 @@ ul {
 
 .btn--primary {
   background: var(--brand-600);
-  /* White on #ff5a1f is 3.1:1. Near-black on it is 6.2:1, so the label goes
-     dark and hover lightens rather than darkens, keeping the exact brand
-     colour on the most prominent element. */
-  color: var(--brand-900);
+  /* White on #d63a0e is 4.7:1, so the label is white — as on the reference —
+     and hover darkens to the 700 shade (6:1), the usual corporate pattern. */
+  color: #fff;
   box-shadow: var(--shadow-sm);
 }
 .btn--primary:hover {
-  background: var(--brand-500);
+  background: var(--brand-700);
   box-shadow: var(--shadow-md);
 }
 
@@ -405,17 +408,32 @@ ul {
 .hero {
   position: relative;
   overflow: hidden;
-  /* Literals, not tokens, so these survived both re-themes: the glow was still
-     the original green (#159a72) and the base still ended on a dark green. */
-  background: radial-gradient(
-      900px 500px at 78% -10%,
-      rgba(255, 90, 31, 0.32),
-      transparent 60%
-    ),
-    radial-gradient(600px 420px at 8% 110%, rgba(255, 160, 77, 0.16), transparent 60%),
-    linear-gradient(160deg, var(--brand-900), var(--brand-800) 55%, #4a2410);
+  display: flex;
+  align-items: center;
+  min-height: clamp(540px, 70vh, 760px);
+  /* Decorative SVG — a connected-node network on a deep navy field, echoing the
+     company's work connecting African businesses. The navy fallback sits behind
+     it and is the colour the scrim fades into. */
+  background: url("./assets/hero-bg.svg") center / cover no-repeat, var(--brand-900);
   color: rgba(255, 255, 255, 0.82);
   padding-block: clamp(72px, 9vw, 120px);
+}
+
+/* Navy scrim over the artwork: strongest on the left under the copy, easing to
+   nothing on the right so the network shows through. It reinforces the SVG's own
+   left darkening so the text stays fully readable at any width. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    rgba(8, 11, 24, 0.82) 0%,
+    rgba(10, 14, 30, 0.66) 38%,
+    rgba(12, 16, 34, 0.3) 66%,
+    rgba(12, 16, 34, 0) 100%
+  );
+  pointer-events: none;
 }
 .hero::after {
   content: "";
@@ -433,11 +451,9 @@ ul {
   z-index: 1;
 }
 
-.hero__grid {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: clamp(32px, 5vw, 72px);
-  align-items: center;
+.hero__content {
+  position: relative;
+  max-width: 600px;
 }
 
 .hero h1 {
@@ -479,226 +495,6 @@ ul {
 .hero__stat span {
   font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.62);
-}
-
-/* hero visual — stacked product cards */
-.hero__visual {
-  position: relative;
-  display: grid;
-  gap: 16px;
-}
-
-.glass {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: var(--radius-lg);
-  backdrop-filter: blur(8px);
-  padding: 22px;
-  box-shadow: var(--shadow-lg);
-}
-
-.hero-card__top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-.hero-card__badge {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  background: var(--accent-500);
-  color: var(--brand-900);
-  display: grid;
-  place-items: center;
-  font-family: var(--font-display);
-  font-weight: 800;
-  flex: none;
-}
-.hero-card__title {
-  color: #fff;
-  font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 1.2;
-}
-.hero-card__meta {
-  /* Sits under the title, as .brand__sub does. Inline it ran straight on from
-     the title with no space, which now also reads that way to a crawler. */
-  display: block;
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.6);
-}
-.hero-card__live {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #7ff0c4;
-}
-.hero-card__live i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #4ade80;
-  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.18);
-}
-
-.hero-card__rows {
-  display: grid;
-  gap: 10px;
-}
-.hero-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 11px 14px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.06);
-  font-size: 0.88rem;
-  color: rgba(255, 255, 255, 0.88);
-}
-.hero-row span:last-child {
-  margin-left: auto;
-  color: var(--accent-400);
-  font-weight: 600;
-}
-.hero-row i {
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  flex: none;
-  background: rgba(255, 255, 255, 0.12);
-  display: grid;
-  place-items: center;
-  font-size: 0.72rem;
-  font-style: normal;
-}
-
-.hero__ticker {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-.ticker-tile {
-  padding: 16px 18px;
-  border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-}
-.ticker-tile strong {
-  display: block;
-  font-family: var(--font-display);
-  color: #fff;
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-.ticker-tile span {
-  font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.6);
-}
-
-/* =========================================================
-   Hero carousel
-   ========================================================= */
-.carousel {
-  position: relative;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-lg);
-  /* The slides are square posters; reserving the ratio stops the hero jumping
-     as they load. */
-  aspect-ratio: 1 / 1;
-  background: rgba(255, 255, 255, 0.06);
-}
-/* Content travels rightward: the outgoing slide leaves by the right edge and
-   the incoming one arrives from the left. Slides are stacked and moved
-   individually, so every transition goes the same way — a single track would
-   have to run backwards when the last slide wraps to the first. */
-/* The <picture> wrappers carry no layout of their own; the absolutely
-   positioned <img> inside each one is what is placed. */
-.carousel picture {
-  display: contents;
-}
-.carousel__slide {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  /* Parked off the left edge, waiting to come in. No transition here, so a
-     slide that has just left snaps back around to this side unseen. */
-  transform: translateX(-100%);
-  transition: none;
-}
-.carousel__slide.is-current,
-.carousel__slide.is-leaving {
-  /* The slide is the point of the carousel, so it animates whatever the motion
-     preference says. Windows reports prefers-reduced-motion whenever desktop
-     animations are switched off, which silenced this on the author's own
-     machine. Auto-advance still pauses on hover and focus. */
-  transition: transform 0.75s cubic-bezier(0.65, 0, 0.35, 1);
-}
-.carousel__slide.is-current {
-  transform: translateX(0);
-}
-.carousel__slide.is-leaving {
-  transform: translateX(100%);
-}
-.carousel__arrow {
-  position: absolute;
-  top: 50%;
-  translate: 0 -50%;
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border: 0;
-  border-radius: 999px;
-  background: rgba(20, 13, 9, 0.45);
-  color: #fff;
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity 0.2s ease, background 0.2s ease;
-}
-.carousel:hover .carousel__arrow,
-.carousel__arrow:focus-visible {
-  opacity: 1;
-}
-.carousel__arrow:hover {
-  background: rgba(20, 13, 9, 0.72);
-}
-.carousel__arrow--prev {
-  left: 12px;
-}
-.carousel__arrow--next {
-  right: 12px;
-}
-.carousel__dots {
-  position: absolute;
-  bottom: 14px;
-  left: 50%;
-  translate: -50% 0;
-  display: flex;
-  gap: 7px;
-}
-.carousel__dot {
-  width: 8px;
-  height: 8px;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.55);
-  cursor: pointer;
-  transition: width 0.3s ease, background 0.3s ease;
-}
-.carousel__dot.is-on {
-  width: 22px;
-  background: #fff;
 }
 
 /* =========================================================
@@ -760,16 +556,33 @@ ul {
 }
 
 .card {
+  position: relative;
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 28px;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
+/* Orange top rule that sweeps in on hover, echoing the accent bar the reference
+   keeps on its service cards. */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--brand-600);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
 .card:hover {
   transform: translateY(-3px);
-  border-color: rgba(18, 120, 90, 0.35);
+  border-color: rgba(214, 58, 14, 0.35);
   box-shadow: var(--shadow-md);
+}
+.card:hover::before {
+  transform: scaleX(1);
 }
 .card h3 {
   margin-bottom: 8px;
@@ -783,7 +596,7 @@ ul {
 .card__icon {
   width: 46px;
   height: 46px;
-  border-radius: 13px;
+  border-radius: 50%;
   background: var(--brand-100);
   color: var(--brand-700);
   display: grid;
@@ -826,7 +639,7 @@ ul {
   padding: 7px 14px 7px 8px;
   border-radius: 999px;
   background: var(--accent-100);
-  border: 1px solid #ffd2bb;
+  border: 1px solid #f7cdbb;
   font-family: var(--font-display);
   font-size: 0.8rem;
   font-weight: 700;
@@ -884,7 +697,9 @@ ul {
 }
 /* --- Mbolo Eats app replica inside the phone frame --------------------- */
 .phone__screen {
-  --pm-orange: var(--brand-600);
+  /* Pinned to the Mbolo Eats app's own orange, not the site brand token, so
+     re-theming the site never recolours this faithful replica of the product. */
+  --pm-orange: #ec6636;
   --pm-sky: #e6f2fd;
   --pm-navy: #12223e;
   --pm-slate: #4a5567;
@@ -1140,14 +955,14 @@ ul {
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .feature:hover {
-  border-color: rgba(18, 120, 90, 0.35);
+  border-color: rgba(214, 58, 14, 0.35);
   box-shadow: var(--shadow-sm);
 }
 .feature__icon {
   width: 42px;
   height: 42px;
   flex: none;
-  border-radius: 12px;
+  border-radius: 50%;
   background: var(--brand-100);
   color: var(--brand-700);
   display: grid;
@@ -1206,7 +1021,12 @@ ul {
    CTA + contact
    ========================================================= */
 .contact {
-  background: linear-gradient(160deg, var(--brand-900), var(--brand-700));
+  background: radial-gradient(
+      700px 420px at 88% 0%,
+      rgba(214, 58, 14, 0.22),
+      transparent 60%
+    ),
+    linear-gradient(160deg, var(--brand-900), var(--brand-800));
   color: rgba(255, 255, 255, 0.82);
 }
 .contact h2 {
@@ -1253,9 +1073,8 @@ ul {
   backdrop-filter: blur(8px);
 }
 /* Scoped to .form rather than to a per-control wrapper: the form lays its own
-   controls out, so any control inside it is covered. Metrics match .btn — the
-   same 13px/24px box and the same pill — so an input and the button beside it
-   read as one family. */
+   controls out, so any control inside it is covered. The 10px radius matches
+   .btn, so an input and the button beside it read as one family. */
 .form input,
 .form select,
 .form textarea {
@@ -1265,15 +1084,14 @@ ul {
   color: #fff;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 999px;
-  padding: 13px 24px;
+  border-radius: 10px;
+  padding: 13px 18px;
   transition: border-color 0.18s ease, background 0.18s ease;
 }
-/* A pill cannot hold several lines: at that height the curve eats into the
-   text on both sides. The textarea takes the same treatment at a radius it can
-   carry, with the padding kept so its text lines up with the inputs above. */
+/* The textarea keeps the same side padding as the inputs so its text lines up
+   with them, at a slightly larger radius suited to a multi-line box. */
 .form textarea {
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius);
   resize: vertical;
   min-height: 110px;
 }
@@ -1728,7 +1546,6 @@ ul {
    Responsive
    ========================================================= */
 @media (max-width: 980px) {
-  .hero__grid,
   .split,
   .product,
   .contact__grid {
@@ -1803,9 +1620,6 @@ ul {
     grid-template-columns: 1fr;
     gap: 18px;
   }
-  .hero__ticker {
-    grid-template-columns: 1fr;
-  }
   .footer__grid {
     grid-template-columns: 1fr;
   }
@@ -1814,6 +1628,14 @@ ul {
   .hero__actions,
   .product__actions {
     width: 100%;
+  }
+  /* Copy spans the full width on a phone, so flatten the scrim to an even, dark
+     tint rather than fading it off to the right. */
+  .hero {
+    min-height: auto;
+  }
+  .hero::before {
+    background: linear-gradient(180deg, rgba(8, 11, 24, 0.78), rgba(10, 14, 30, 0.86));
   }
 }
 
@@ -1935,12 +1757,5 @@ ul {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
-  }
-  /* The hero carousel is the exception: its glide is the feature, and Windows
-     reports this preference merely for having desktop animations switched off.
-     It stays pausable on hover and focus, and the arrows and dots still work. */
-  .carousel__slide.is-current,
-  .carousel__slide.is-leaving {
-    transition-duration: 0.75s !important;
   }
 }
