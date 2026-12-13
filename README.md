@@ -94,8 +94,11 @@ Brand colours, typography, radii and shadows are declared once at the top of
 [src/styles.css](src/styles.css) under `:root`. Changing `--brand-600` and `--accent-500`
 re-themes the whole page.
 
-The palette is sampled from the company logo: `#0068e8` bright blue, `#002870` deep blue
-and `#182838` charcoal navy, with cool greys underneath. The one deliberate exception is
-[PhoneMockup.jsx](src/components/PhoneMockup.jsx), which keeps the Mbolo Eats app's own
-orange (`#ec6636`) because it replicates that product's real interface, and the green and
-red used for form success and error states.
+The palette follows the Global Tech Zone look: `#d63a0e` orange-red as the brand colour
+(`--brand-600`, with the deeper `#b8310b` used where it reads as text), `#141a2e` deep navy
+for the dark surfaces (hero, contact band, footer), and cool slate greys (`#3e4459` body
+ink) over a `#f5f7fb` tint. Headings are set in Fira Sans and body text in Barlow. The one
+deliberate exception is [PhoneMockup.jsx](src/components/PhoneMockup.jsx), whose
+`--pm-orange` is pinned to the Mbolo Eats app's own orange (`#ec6636`) because it replicates
+that product's real interface — plus the green and red used for form success and error
+states.
