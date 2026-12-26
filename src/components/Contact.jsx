@@ -7,7 +7,7 @@ export default function Contact() {
     <section className="section contact" id="contact">
       <div className="container contact__grid">
         <div>
-          <span className="eyebrow eyebrow--light">Contact</span>
+          <span className="eyebrow">Contact</span>
           <h2>Tell us what you want to build</h2>
           <p>
             Send us a short description of your project. We reply within one business day

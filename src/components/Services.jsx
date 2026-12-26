@@ -22,8 +22,8 @@ export function TrustStrip() {
 export default function Services() {
   return (
     <section className="section" id="services">
-      <div className="container">
-        <div className="section-head">
+      <div className="container services__layout">
+        <div className="section-head services__intro">
           <span className="eyebrow">What we do</span>
           <h2>Engineering services, end to end</h2>
           <p>
@@ -32,21 +32,15 @@ export default function Services() {
           </p>
         </div>
 
-        <div className="grid grid--3">
+        <div className="services__list">
           {services.map((service) => (
-            <article className="card" key={service.title}>
-              <div className="card__icon">
-                <Icon name={service.icon} />
+            <article className="service" key={service.title}>
+              <div className="service__icon">
+                <Icon name={service.icon} size={26} />
               </div>
               <h3>{service.title}</h3>
               <p>{service.description}</p>
-              <div className="card__tags">
-                {service.tags.map((tag) => (
-                  <span className="tag" key={tag}>
-                    {tag}
-                  </span>
-                ))}
-              </div>
+              <p className="service__tags">{service.tags.join("  ·  ")}</p>
             </article>
           ))}
         </div>
