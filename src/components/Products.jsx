@@ -1,13 +1,12 @@
 import Icon from "./Icon";
-import PhoneMockup from "./PhoneMockup";
 import { product } from "../data/site";
 
 export default function Products() {
   return (
-    <section className="section section--tint" id="products">
+    <section className="section section--dark" id="products">
       <div className="container">
         <div className="section-head">
-          <span className="eyebrow">Our products</span>
+          <span className="eyebrow eyebrow--light">Our products</span>
           <h2>We don&apos;t only build software — we run it</h2>
           <p>
             Alongside client work, Mbolo Technologies develops and operates its own
@@ -16,47 +15,35 @@ export default function Products() {
         </div>
 
         <div className="product">
-          <div>
+          <div className="product__intro">
             <span className="product__badge">
               <i aria-hidden="true">ME</i>
               {product.kicker}
             </span>
-            <h3 style={{ fontSize: "clamp(1.5rem, 2.6vw, 2rem)" }}>{product.name}</h3>
-            <p style={{ color: "var(--ink-500)" }}>{product.description}</p>
-
-            <ul>
-              {product.points.map((point) => (
-                <li key={point}>
-                  <Icon name="check" size={20} />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
+            <h3 className="product__name">{product.name}</h3>
+            <p className="product__lead">{product.description}</p>
 
             <div className="product__actions">
               <a className="btn btn--primary" href="#contact">
                 Partner with Mbolo Eats
                 <Icon name="arrow" size={18} />
               </a>
-              <a className="btn btn--ghost" href="#contact">
+              <a className="btn btn--ghost-light" href="#contact">
                 Build a product like this
               </a>
             </div>
 
-            <p
-              style={{
-                marginTop: "24px",
-                fontSize: "0.92rem",
-                color: "var(--ink-500)",
-                borderLeft: "3px solid var(--accent-500)",
-                paddingLeft: "16px",
-              }}
-            >
-              {product.note}
-            </p>
+            <p className="product__note">{product.note}</p>
           </div>
 
-          <PhoneMockup />
+          <ol className="product__points">
+            {product.points.map((point, index) => (
+              <li className="product__point" key={point}>
+                <span className="product__num">{String(index + 1).padStart(2, "0")}</span>
+                <span className="product__text">{point}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

@@ -29,9 +29,9 @@
   --ink-700: #3e4459;
   --ink-500: #6b7389;
   --ink-300: #a1a7ba;
-  --line: #e6e9f1;
+  --line: #ece3dd;
   --surface: #ffffff;
-  --surface-2: #f5f7fb;
+  --surface-2: #fdf6f1;
 
   /* Type — Fira Sans for display and Barlow for body, as the reference uses. */
   --font-display: "Fira Sans", "Segoe UI", system-ui, sans-serif;
@@ -408,64 +408,38 @@ ul {
 .hero {
   position: relative;
   overflow: hidden;
-  display: flex;
+  /* A warm, light brand hero: white easing into the peach tint, with a soft
+     brand glow behind the product mockup on the right. */
+  background: radial-gradient(
+      620px 520px at 82% 42%,
+      rgba(242, 136, 77, 0.16),
+      transparent 62%
+    ),
+    linear-gradient(180deg, #ffffff 0%, var(--surface-2) 100%);
+  border-bottom: 1px solid var(--line);
+  padding-block: clamp(64px, 8vw, 104px);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(32px, 5vw, 72px);
   align-items: center;
-  min-height: clamp(540px, 70vh, 760px);
-  /* Decorative SVG — a connected-node network on a deep navy field, echoing the
-     company's work connecting African businesses. The navy fallback sits behind
-     it and is the colour the scrim fades into. */
-  background: url("./assets/hero-bg.svg") center / cover no-repeat, var(--brand-900);
-  color: rgba(255, 255, 255, 0.82);
-  padding-block: clamp(72px, 9vw, 120px);
 }
-
-/* Navy scrim over the artwork: strongest on the left under the copy, easing to
-   nothing on the right so the network shows through. It reinforces the SVG's own
-   left darkening so the text stays fully readable at any width. */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    100deg,
-    rgba(8, 11, 24, 0.82) 0%,
-    rgba(10, 14, 30, 0.66) 38%,
-    rgba(12, 16, 34, 0.3) 66%,
-    rgba(12, 16, 34, 0) 100%
-  );
-  pointer-events: none;
-}
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: radial-gradient(800px 500px at 70% 0%, #000, transparent 75%);
-  mask-image: radial-gradient(800px 500px at 70% 0%, #000, transparent 75%);
-  pointer-events: none;
-}
-.hero .container {
-  position: relative;
-  z-index: 1;
-}
-
 .hero__content {
-  position: relative;
   max-width: 600px;
 }
 
 .hero h1 {
-  color: #fff;
   margin-bottom: 20px;
 }
 .hero h1 em {
   font-style: normal;
-  color: var(--accent-400);
+  color: var(--brand-600);
 }
 .hero__lead {
   font-size: clamp(1.02rem, 1.6vw, 1.18rem);
+  color: var(--ink-500);
   max-width: 54ch;
   margin-bottom: 32px;
 }
@@ -474,27 +448,46 @@ ul {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  margin-bottom: 40px;
+}
+
+/* Product mockup sits over a soft brand glow. */
+.hero__visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.hero__visual::before {
+  content: "";
+  position: absolute;
+  width: min(440px, 92%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 136, 77, 0.22), transparent 68%);
+}
+.hero__visual .phone {
+  position: relative;
 }
 
 .hero__stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  padding-top: 28px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  gap: 24px;
+  margin-top: clamp(40px, 6vw, 72px);
+  padding-top: 36px;
+  border-top: 1px solid var(--line);
 }
 .hero__stat strong {
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
   font-weight: 800;
-  color: #fff;
-  line-height: 1.1;
+  color: var(--ink-900);
+  line-height: 1.05;
+  margin-bottom: 4px;
 }
 .hero__stat span {
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.9rem;
+  color: var(--ink-500);
 }
 
 /* =========================================================
@@ -618,19 +611,67 @@ ul {
   color: var(--ink-500);
 }
 
+/* ---- Editorial services layout: intro column + divided list ------------- */
+.services__layout {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+.services__intro {
+  margin-bottom: 0;
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+}
+.services__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 44px;
+}
+.service {
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+.service__icon {
+  color: var(--brand-600);
+  margin-bottom: 16px;
+}
+.service h3 {
+  margin-bottom: 8px;
+}
+.service p {
+  color: var(--ink-500);
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+.service__tags {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--brand-700);
+}
+
 /* =========================================================
    Product spotlight — Mbolo Eats
    ========================================================= */
+/* A dark anchor section — used for the product spotlight. */
+.section--dark {
+  background: linear-gradient(165deg, var(--brand-900), var(--brand-800));
+  color: rgba(255, 255, 255, 0.78);
+}
+.section--dark h2 {
+  color: #fff;
+}
+.section--dark .section-head p {
+  color: rgba(255, 255, 255, 0.68);
+}
+
 .product {
   display: grid;
   grid-template-columns: 1.02fr 0.98fr;
-  gap: clamp(28px, 5vw, 64px);
+  gap: clamp(32px, 5vw, 72px);
   align-items: center;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  padding: clamp(28px, 4vw, 52px);
-  box-shadow: var(--shadow-sm);
 }
 .product__badge {
   display: inline-flex;
@@ -638,45 +679,75 @@ ul {
   gap: 10px;
   padding: 7px 14px 7px 8px;
   border-radius: 999px;
-  background: var(--accent-100);
-  border: 1px solid #f7cdbb;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   font-family: var(--font-display);
   font-size: 0.8rem;
   font-weight: 700;
-  color: var(--brand-700);
-  margin-bottom: 18px;
+  color: #fff;
+  margin-bottom: 20px;
 }
 .product__badge i {
   width: 24px;
   height: 24px;
   border-radius: 8px;
-  background: var(--brand-700);
+  background: var(--brand-600);
   color: #fff;
   display: grid;
   place-items: center;
   font-style: normal;
-  font-size: 0.8rem;
+  font-size: 0.72rem;
+  font-weight: 800;
 }
-.product ul {
-  display: grid;
-  gap: 12px;
-  margin: 22px 0 28px;
+.product__name {
+  color: #fff;
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 14px;
 }
-.product li {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  font-size: 0.96rem;
-}
-.product li svg {
-  color: var(--brand-600);
-  flex: none;
-  margin-top: 3px;
+.product__lead {
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 48ch;
+  margin-bottom: 28px;
 }
 .product__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+.product__note {
+  margin: 28px 0 0;
+  padding-left: 16px;
+  border-left: 3px solid var(--brand-500);
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.64);
+  max-width: 54ch;
+}
+.product__points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.product__point {
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+  padding: 20px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.product__point:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.product__num {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--brand-500);
+  flex: none;
+  min-width: 2ch;
+}
+.product__text {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.02rem;
 }
 
 .phone {
@@ -943,20 +1014,13 @@ ul {
 }
 .feature-list {
   display: grid;
-  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 32px;
 }
 .feature {
   display: flex;
-  gap: 16px;
-  padding: 20px 22px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-.feature:hover {
-  border-color: rgba(214, 58, 14, 0.35);
-  box-shadow: var(--shadow-sm);
+  flex-direction: column;
+  gap: 14px;
 }
 .feature__icon {
   width: 42px;
@@ -989,23 +1053,20 @@ ul {
 }
 .step {
   position: relative;
-  padding-top: 26px;
-  border-top: 2px solid var(--line);
 }
 .step::before {
   counter-increment: step;
   content: "0" counter(step);
-  position: absolute;
-  top: 26px;
-  left: 0;
+  display: block;
   font-family: var(--font-display);
-  font-size: 0.8rem;
+  font-size: 2.6rem;
   font-weight: 800;
-  letter-spacing: 0.1em;
-  color: var(--brand-700);
+  line-height: 1;
+  color: var(--brand-600);
+  margin-bottom: 14px;
 }
 .step h3 {
-  margin: 26px 0 6px;
+  margin: 0 0 6px;
   font-size: 1.05rem;
 }
 .step p {
@@ -1013,24 +1074,15 @@ ul {
   color: var(--ink-500);
   margin: 0;
 }
-.step:first-child {
-  border-top-color: var(--brand-600);
-}
 
 /* =========================================================
    CTA + contact
    ========================================================= */
 .contact {
-  background: radial-gradient(
-      700px 420px at 88% 0%,
-      rgba(214, 58, 14, 0.22),
-      transparent 60%
-    ),
-    linear-gradient(160deg, var(--brand-900), var(--brand-800));
-  color: rgba(255, 255, 255, 0.82);
+  background: var(--surface);
 }
 .contact h2 {
-  color: #fff;
+  color: var(--ink-900);
 }
 .contact__grid {
   display: grid;
@@ -1047,30 +1099,51 @@ ul {
   display: flex;
   gap: 14px;
   align-items: flex-start;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
 }
 .contact__point svg {
-  color: var(--accent-400);
+  color: var(--brand-600);
   flex: none;
   margin-top: 4px;
 }
 .contact__point strong {
   display: block;
-  color: #fff;
+  color: var(--ink-900);
   font-family: var(--font-display);
   font-size: 0.98rem;
 }
 .contact__point span {
   font-size: 0.92rem;
+  color: var(--ink-500);
 }
 
 .form {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #fff;
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: clamp(24px, 3vw, 34px);
   display: grid;
-  gap: 16px;
-  backdrop-filter: blur(8px);
+  gap: 18px;
+  box-shadow: 0 24px 60px -36px rgba(20, 26, 46, 0.3);
+}
+/* Two fields side by side on a comfortable width; the row collapses to a
+   single column on narrow screens (see the 640px query below). */
+.form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.form__field {
+  display: grid;
+  gap: 7px;
+}
+.form__field label {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink-700);
 }
 /* Scoped to .form rather than to a per-control wrapper: the form lays its own
    controls out, so any control inside it is covered. The 10px radius matches
@@ -1081,95 +1154,42 @@ ul {
   width: 100%;
   font-family: var(--font-body);
   font-size: 0.95rem;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--ink-900);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 13px 18px;
-  transition: border-color 0.18s ease, background 0.18s ease;
+  padding: 12px 15px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease,
+    background 0.18s ease;
 }
 /* The textarea keeps the same side padding as the inputs so its text lines up
    with them, at a slightly larger radius suited to a multi-line box. */
 .form textarea {
   border-radius: var(--radius);
   resize: vertical;
-  min-height: 110px;
+  min-height: 132px;
 }
 .form input::placeholder,
 .form textarea::placeholder {
-  color: rgba(255, 255, 255, 0.45);
+  color: var(--ink-500);
 }
 .form input:focus,
 .form select:focus,
 .form textarea:focus {
   outline: none;
-  border-color: var(--accent-400);
-  background: rgba(255, 255, 255, 0.13);
+  background: #fff;
+  border-color: var(--brand-600);
+  box-shadow: 0 0 0 3px rgba(214, 58, 14, 0.14);
 }
-.form select option {
-  color: var(--ink-900);
+.form [aria-invalid="true"] {
+  border-color: #e23d3d;
 }
-.form__note {
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.55);
-  margin: 0;
+.form__invalid {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: #c62828;
 }
-.form__success {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  padding: 14px 16px;
-  border-radius: 12px;
-  background: rgba(74, 222, 128, 0.14);
-  border: 1px solid rgba(74, 222, 128, 0.35);
-  color: #d6ffe9;
-  font-size: 0.9rem;
-}
-.form__error {
-  margin: 0;
-  padding: 14px 16px;
-  border-radius: 12px;
-  background: rgba(248, 113, 113, 0.14);
-  border: 1px solid rgba(248, 113, 113, 0.4);
-  color: #ffdcdc;
-  font-size: 0.9rem;
-}
-.form :disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-/* ---- Contact form, one question at a time ------------------------------- */
-.wizard {
-  gap: 18px;
-}
-.wizard__head {
-  display: grid;
-  gap: 8px;
-}
-.wizard__count {
-  font-family: var(--font-display);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.6);
-}
-.wizard__bar {
-  height: 4px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  overflow: hidden;
-}
-.wizard__bar i {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--accent-500);
-  transition: width 0.35s ease;
-}
-
-.wizard__restored {
+.form__restored {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1177,76 +1197,54 @@ ul {
   margin: 0;
   padding: 11px 14px;
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   font-size: 0.86rem;
+  color: var(--ink-700);
 }
-.wizard__restored button {
+.form__restored button {
   margin-left: auto;
   border: 0;
   background: none;
   padding: 0;
   font: inherit;
   font-weight: 600;
-  color: var(--accent-400);
+  color: var(--brand-600);
   text-decoration: underline;
   cursor: pointer;
 }
-
-.wizard__step {
-  display: grid;
-  gap: 8px;
-  /* Each question is keyed, so it mounts fresh and can announce itself. */
-  animation: wizard-in 0.28s ease both;
-}
-@keyframes wizard-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-.wizard__question {
-  font-family: var(--font-display);
-  font-size: 1.12rem;
-  font-weight: 700;
-  line-height: 1.3;
-  color: #fff;
-}
-.wizard__question em {
-  font-style: normal;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.55);
-}
-.wizard__hint {
-  margin: 0 0 4px;
-  font-size: 0.88rem;
-  color: rgba(255, 255, 255, 0.62);
-}
-.wizard__step textarea {
-  min-height: 132px;
-}
-.wizard__invalid {
+.form__note {
+  font-size: 0.8rem;
+  color: var(--ink-500);
   margin: 0;
-  font-size: 0.85rem;
-  color: #ffc9c9;
 }
-.wizard__step [aria-invalid="true"] {
-  border-color: #f87171;
+.form__note a {
+  color: var(--brand-700);
+  font-weight: 600;
 }
-
-.wizard__actions {
-  display: grid;
-  grid-template-columns: auto 1fr;
+.form__success {
+  display: flex;
   gap: 12px;
+  align-items: flex-start;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: #eafaf0;
+  border: 1px solid #b9e6cb;
+  color: #146c43;
+  font-size: 0.92rem;
 }
-.wizard__actions .btn:last-child {
-  width: 100%;
+.form__error {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #fdecec;
+  border: 1px solid #f3c2c2;
+  color: #c62828;
+  font-size: 0.9rem;
 }
-
-@media (max-width: 640px) {
-  .wizard__actions {
-    grid-template-columns: 1fr;
-  }
+.form :disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 /* =========================================================
@@ -1547,9 +1545,14 @@ ul {
    ========================================================= */
 @media (max-width: 980px) {
   .split,
+  .hero__grid,
+  .services__layout,
   .product,
   .contact__grid {
     grid-template-columns: 1fr;
+  }
+  .services__intro {
+    position: static;
   }
   .grid--4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1560,9 +1563,6 @@ ul {
   .footer__grid {
     grid-template-columns: 1fr 1fr;
     gap: 32px;
-  }
-  .product .phone {
-    order: -1;
   }
 }
 
@@ -1616,6 +1616,11 @@ ul {
   .steps {
     grid-template-columns: 1fr;
   }
+  .services__list,
+  .feature-list,
+  .form__row {
+    grid-template-columns: 1fr;
+  }
   .hero__stats {
     grid-template-columns: 1fr;
     gap: 18px;
@@ -1628,14 +1633,6 @@ ul {
   .hero__actions,
   .product__actions {
     width: 100%;
-  }
-  /* Copy spans the full width on a phone, so flatten the scrim to an even, dark
-     tint rather than fading it off to the right. */
-  .hero {
-    min-height: auto;
-  }
-  .hero::before {
-    background: linear-gradient(180deg, rgba(8, 11, 24, 0.78), rgba(10, 14, 30, 0.86));
   }
 }
 
